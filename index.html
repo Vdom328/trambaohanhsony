@@ -47,22 +47,23 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top">
+      <a class="brand" href="./index.html">
         <img
           class="brand-logo"
           src="./assets/avatar-logo.jpg"
           alt="Logo Sửa Tivi Tại Nhà Minh Nhật"
-          width="40"
-          height="40"
+          width="38"
+          height="38"
         />
         <span>Sửa Tivi Tại Nhà Minh Nhật</span>
       </a>
 
       <nav class="site-nav" aria-label="Điều hướng chính">
-        <a href="#loi-thuong-gap">Lỗi thường gặp</a>
-        <a href="#bang-gia">Bảng giá tham khảo</a>
-        <a href="#quy-trinh">Quy trình làm việc</a>
-        <a href="#dat-lich">Khu vực Hà Nội</a>
+        <a href="./index.html" aria-current="page">Trang chủ</a>
+        <a href="./ve-chung-toi.html">Về chúng tôi</a>
+        <a href="./quy-trinh-bao-hanh.html">Quy trình &amp; Bảo hành</a>
+        <a href="./cac-loi-thuong-gap.html">Các lỗi thường gặp</a>
+        <a href="./lien-he.html">Liên hệ</a>
       </nav>
 
       <div class="header-actions">
@@ -78,8 +79,24 @@
         >
           Nhắn tin tư vấn
         </a>
+        <button
+          type="button"
+          class="menu-toggle"
+          data-menu-toggle
+          aria-expanded="false"
+          aria-label="Mở danh mục trang"
+        >
+          ☰
+        </button>
       </div>
     </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Điều hướng di động">
+      <a href="./index.html" aria-current="page">Trang chủ</a>
+      <a href="./ve-chung-toi.html">Về chúng tôi</a>
+      <a href="./quy-trinh-bao-hanh.html">Quy trình &amp; Bảo hành</a>
+      <a href="./cac-loi-thuong-gap.html">Các lỗi thường gặp</a>
+      <a href="./lien-he.html">Liên hệ</a>
+    </nav>
   </header>
 
   <main id="top">
@@ -106,8 +123,8 @@
             <a class="btn btn-blue hidden" data-hotline-link href="#">
               Gọi kỹ thuật: <span data-hotline-text></span>
             </a>
-            <a class="btn btn-secondary" href="#loi-thuong-gap">
-              Tra cứu lỗi tivi nhà bạn
+            <a class="btn btn-secondary" href="./cac-loi-thuong-gap.html">
+              Xem danh sách lỗi thường gặp
             </a>
           </div>
 
@@ -149,7 +166,8 @@
           <h2>Tivi nhà bạn đang gặp tình trạng nào?</h2>
           <p>
             Chọn đúng biểu hiện bên dưới để xem nguyên nhân thường gặp, cách xử lý an toàn trước khi thợ qua
-            và khả năng sửa ngay tại nhà.
+            và khả năng sửa ngay tại nhà. Xem thêm bảng mã lỗi nháy đèn đỏ chi tiết tại trang
+            <a href="./cac-loi-thuong-gap.html" style="color: var(--brand-blue); font-weight: 600;">Các lỗi thường gặp</a>.
           </p>
         </div>
 
@@ -205,7 +223,7 @@
 
             <div class="diagnosis-actions">
               <a class="btn btn-primary" href="#dat-lich">Gửi tình trạng để kỹ thuật ước lượng chi phí</a>
-              <span class="diagnosis-note">Tư vấn sơ bộ miễn phí qua tin nhắn</span>
+              <a class="btn btn-secondary" href="./cac-loi-thuong-gap.html">Xem đầy đủ các mã lỗi</a>
             </div>
           </div>
         </div>
@@ -294,6 +312,7 @@
               <li>Tư vấn thẳng giữa phương án sửa mạch zin hay thay linh kiện mới.</li>
               <li>Không phát sinh phụ phí ngoài mức giá đã chốt với gia đình.</li>
             </ul>
+            <a class="btn btn-secondary" href="./quy-trinh-bao-hanh.html">Xem chi tiết quy trình &amp; bảo hành</a>
           </aside>
         </div>
       </div>
@@ -302,44 +321,59 @@
     <section class="section" id="quy-trinh">
       <div class="container">
         <div class="section-head">
-          <h2>Quy trình 4 bước rõ ràng tại nhà</h2>
-          <p>Giữ mọi bước đơn giản để cả chủ nhà và kỹ thuật viên đều chủ động thời gian và chi phí.</p>
+          <h2>Quy trình 6 bước xử lý tivi tại nhà</h2>
+          <p>
+            Giữ mọi bước rõ ràng để cả chủ nhà và kỹ thuật viên đều chủ động thời gian, linh kiện và chi phí.
+            <a href="./quy-trinh-bao-hanh.html" style="color: var(--brand-blue); font-weight: 600;">Xem chính sách bảo hành chi tiết</a>.
+          </p>
         </div>
 
         <div class="steps-grid">
           <article class="step-item">
             <span class="step-num">Bước 1</span>
-            <h3>Tiếp nhận tình trạng &amp; model</h3>
+            <h3>Tiếp nhận lỗi &amp; model máy</h3>
             <p>
-              Bạn mô tả lỗi (hoặc gửi ảnh/clip ngắn màn hình + tem model) qua Messenger để kỹ thuật khoanh vùng
-              sơ bộ và chuẩn bị sẵn linh kiện phù hợp.
+              Nhận mô tả biểu hiện (hoặc ảnh/clip ngắn + tem model) qua Messenger/điện thoại để khoanh vùng sơ bộ.
             </p>
           </article>
 
           <article class="step-item">
             <span class="step-num">Bước 2</span>
-            <h3>Đo kiểm trực tiếp tại nhà</h3>
+            <h3>Điều phối thợ gần khu vực</h3>
             <p>
-              Kỹ thuật viên khu vực gần nhất tại Hà Nội qua kiểm tra trực tiếp trước mặt gia đình, xác định đúng
-              nguyên nhân ở nguồn, LED, bo chính hay màn hình.
+              Sắp xếp kỹ thuật viên tại quận gần nhất ở Hà Nội chuẩn bị sẵn thiết bị đo và linh kiện tương thích.
             </p>
           </article>
 
           <article class="step-item">
             <span class="step-num">Bước 3</span>
-            <h3>Báo giá trọn gói trước khi làm</h3>
+            <h3>Đo kiểm trực tiếp tại nhà</h3>
             <p>
-              Báo rõ chi phí từng phương án và thời hạn bảo hành tương ứng. Gia đình đồng ý mới tiến hành thao tác
-              sửa chữa hoặc thay thế.
+              Kiểm tra mạch nguồn, thanh LED, bo chính và cáp màn hình ngay trước mặt chủ nhà, chỉ rõ điểm lỗi.
             </p>
           </article>
 
           <article class="step-item">
             <span class="step-num">Bước 4</span>
-            <h3>Chạy test &amp; bàn giao bảo hành</h3>
+            <h3>Báo giá trọn gói trước khi sửa</h3>
             <p>
-              Kiểm tra kỹ hình ảnh, âm thanh, kết nối mạng và điều khiển cùng chủ nhà, sau đó viết phiếu bảo hành
-              và dán tem ngày sửa rõ ràng.
+              Trình bày rõ chi phí từng phương án và thời hạn bảo hành. Gia đình đồng ý mới tiến hành làm.
+            </p>
+          </article>
+
+          <article class="step-item">
+            <span class="step-num">Bước 5</span>
+            <h3>Sửa chữa &amp; chạy test kỹ</h3>
+            <p>
+              Thao tác gọn gàng, kiểm tra lại hình ảnh, màu sắc, âm thanh, kết nối Wi-Fi và điều khiển cùng chủ nhà.
+            </p>
+          </article>
+
+          <article class="step-item">
+            <span class="step-num">Bước 6</span>
+            <h3>Bàn giao phiếu bảo hành</h3>
+            <p>
+              Dán tem ngày sửa, ghi phiếu bảo hành 3–12 tháng theo đúng hạng mục và hỗ trợ kiểm tra nhanh nếu tái lỗi.
             </p>
           </article>
         </div>
@@ -381,7 +415,7 @@
         <div class="booking-card">
           <h3>Gửi yêu cầu kiểm tra tivi tại nhà</h3>
           <p>
-            Chọn nhanh thông tin bên dưới — hệ thống sẽ tạo sẵn nội dung gọn gàng để bạn gửi thẳng sang Messenger
+            Chọn nhanh thông tin bên dưới — hệ thống tạo sẵn nội dung gọn gàng để bạn gửi thẳng sang Messenger
             của Sửa Tivi Tại Nhà Minh Nhật.
           </p>
 
@@ -493,6 +527,21 @@
     </section>
   </main>
 
+  <div class="floating-bar" aria-label="Liên hệ nhanh">
+    <a class="floating-btn floating-call hidden" data-hotline-link href="#">
+      Gọi <span data-hotline-text></span>
+    </a>
+    <a
+      class="floating-btn floating-messenger"
+      data-messenger-link
+      href="https://m.me/61597737516080"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Nhắn Messenger
+    </a>
+  </div>
+
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -511,6 +560,17 @@
             Chuyên kiểm tra và sửa chữa tivi Sony cùng các dòng Smart TV tận nơi tại Hà Nội. Báo giá công khai
             trước khi sửa, linh kiện đúng mã, bảo hành rõ ràng.
           </p>
+        </div>
+
+        <div>
+          <h4>Danh mục trang</h4>
+          <ul>
+            <li><a href="./index.html">Trang chủ</a></li>
+            <li><a href="./ve-chung-toi.html">Về chúng tôi</a></li>
+            <li><a href="./quy-trinh-bao-hanh.html">Quy trình &amp; Bảo hành</a></li>
+            <li><a href="./cac-loi-thuong-gap.html">Các lỗi thường gặp</a></li>
+            <li><a href="./lien-he.html">Liên hệ &amp; Đặt lịch</a></li>
+          </ul>
         </div>
 
         <div>

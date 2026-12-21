@@ -2,13 +2,11 @@
   const cfg = window.SITE_CONFIG || {};
 
   // 1. Hydrate contact links from config.js
-  const messengerLinks = document.querySelectorAll("[data-messenger-link]");
-  messengerLinks.forEach((el) => {
+  document.querySelectorAll("[data-messenger-link]").forEach((el) => {
     if (cfg.messengerUrl) el.href = cfg.messengerUrl;
   });
 
-  const fanpageLinks = document.querySelectorAll("[data-fanpage-link]");
-  fanpageLinks.forEach((el) => {
+  document.querySelectorAll("[data-fanpage-link]").forEach((el) => {
     if (cfg.fanpageUrl) el.href = cfg.fanpageUrl;
   });
 
@@ -48,7 +46,18 @@
     });
   }
 
-  // 2. Interactive symptom diagnosis data
+  // 2. Mobile navigation toggle
+  const menuBtn = document.querySelector("[data-menu-toggle]");
+  const mobileNav = document.querySelector("[data-mobile-nav]");
+  if (menuBtn && mobileNav) {
+    menuBtn.addEventListener("click", () => {
+      const expanded = menuBtn.getAttribute("aria-expanded") === "true";
+      menuBtn.setAttribute("aria-expanded", expanded ? "false" : "true");
+      mobileNav.classList.toggle("open", !expanded);
+    });
+  }
+
+  // 3. Interactive symptom diagnosis (Home page)
   const symptoms = {
     backlight: {
       title: "Tivi có tiếng nhưng mất hình, màn hình tối đen hoặc bị tối một góc",
@@ -138,12 +147,32 @@
     btn.addEventListener("click", () => renderSymptom(btn.dataset.symptom));
   });
 
-  // 3. Quick consultation form -> compose clean message for Messenger / Copy
+  // 4. Filterable issue catalog (cac-loi-thuong-gap.html)
+  const filterBtns = document.querySelectorAll("[data-issue-filter]");
+  const issueCards = document.querySelectorAll("[data-issue-cat]");
+  if (filterBtns.length && issueCards.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.issueFilter;
+        filterBtns.forEach((b) =>
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false")
+        );
+        issueCards.forEach((card) => {
+          const match = cat === "all" || card.dataset.issueCat === cat;
+          card.classList.toggle("hidden", !match);
+        });
+      });
+    });
+  }
+
+  // 5. Quick consultation / booking form
   const form = document.getElementById("booking-form");
   const feedback = document.getElementById("form-feedback");
   const copyBtn = document.getElementById("copy-request-btn");
 
   function buildMessage() {
+    const name = ((document.getElementById("name-input") || {}).value || "").trim();
+    const phone = ((document.getElementById("phone-input") || {}).value || "").trim();
     const district = (document.getElementById("district-select") || {}).value || "Hà Nội";
     const size = (document.getElementById("size-select") || {}).value || "Chưa rõ kích thước";
     const symptomLabel =
@@ -152,11 +181,14 @@
         : "Cần kiểm tra tivi";
     const note = ((document.getElementById("note-input") || {}).value || "").trim();
 
-    let msg = `Chào Sửa Tivi Tại Nhà Minh Nhật, mình cần tư vấn sửa tivi:\n- Khu vực: ${district}, Hà Nội\n- Kích thước: ${size}\n- Tình trạng: ${symptomLabel}`;
-    if (note) {
-      msg += `\n- Ghi chú thêm: ${note}`;
-    }
-    return msg;
+    let lines = ["Chào Sửa Tivi Tại Nhà Minh Nhật, mình cần tư vấn sửa tivi:"];
+    if (name) lines.push(`- Khách hàng: ${name}`);
+    if (phone) lines.push(`- Số điện thoại: ${phone}`);
+    lines.push(`- Khu vực: ${district}, Hà Nội`);
+    lines.push(`- Kích thước: ${size}`);
+    lines.push(`- Tình trạng: ${symptomLabel}`);
+    if (note) lines.push(`- Ghi chú thêm: ${note}`);
+    return lines.join("\n");
   }
 
   async function copyToClipboard(text) {
