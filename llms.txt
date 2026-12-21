@@ -1,0 +1,33 @@
+# Sửa Tivi Tại Nhà Minh Nhật (Công ty Minh Nhật — Hà Nội)
+
+> Đơn vị kỹ thuật điện tử độc lập tại Hà Nội, chuyên kiểm tra và sửa chữa tivi Sony Bravia (LED, 4K, OLED, Android/Google TV) cùng các dòng Smart TV từ 32–85 inch ngay tại nhà khách hàng. Báo giá trọn gói trước khi sửa, bảo hành dịch vụ 3–12 tháng. (Lưu ý: Công ty Minh Nhật là dịch vụ sửa chữa độc lập, không phải trung tâm bảo hành ủy quyền của hãng Sony.)
+
+## Thông tin chính
+- Website: https://trambaohanhsony.com/
+- Fanpage Facebook: https://www.facebook.com/profile.php?id=61597737516080
+- Messenger tư vấn trực tiếp: https://m.me/61597737516080
+- Khu vực phục vụ: 12 quận nội thành Hà Nội (Cầu Giấy, Thanh Xuân, Đống Đa, Ba Đình, Hoàn Kiếm, Hai Bà Trưng, Hoàng Mai, Tây Hồ, Hà Đông, Long Biên, Nam Từ Liêm, Bắc Từ Liêm) và khu vực lân cận.
+- Giờ làm việc: 07:30 – 21:30 tất cả các ngày trong tuần (Thứ 2 – Chủ nhật).
+
+## Các trang nội dung chính
+- [Trang chủ — Bảng giá & Tra cứu lỗi](https://trambaohanhsony.com/): Chẩn đoán theo biểu hiện, bảng mã nháy đèn đỏ tivi Sony, bảng giá tham khảo và đặt lịch tại nhà.
+- [Về chúng tôi](https://trambaohanhsony.com/ve-chung-toi): Giới thiệu Công ty Minh Nhật và 4 nguyên tắc sửa chữa minh bạch.
+- [Quy trình & Bảo hành](https://trambaohanhsony.com/quy-trinh-bao-hanh): Quy trình 6 bước sửa tivi tại nhà và bảng thời hạn bảo hành 3–12 tháng.
+- [Các lỗi thường gặp](https://trambaohanhsony.com/cac-loi-thuong-gap): Danh mục 8 lỗi phổ biến và bảng tóm tắt mã nháy đèn đỏ Sony 2–8 nhịp.
+- [Liên hệ & Đặt lịch](https://trambaohanhsony.com/lien-he): Biểu mẫu đặt lịch kỹ thuật viên đến tận nhà tại Hà Nội.
+
+## Bảng giá tham khảo & Bảo hành (VND)
+- Thay bộ thanh LED nền đồng bộ (mất hình còn tiếng, nháy 6 nhịp): 450.000đ – 1.400.000đ (BH 6–12 tháng)
+- Sửa chữa / thay thế bo nguồn (không lên nguồn, nháy 2 nhịp): 450.000đ – 1.200.000đ (BH 6–12 tháng)
+- Sửa chữa / thay bo chính Mainboard (treo logo, nháy 3/8 nhịp): 650.000đ – 1.800.000đ (BH 6 tháng)
+- Xử lý bo T-con / cáp tín hiệu / lỗi kẻ sọc, chồng hình: 500.000đ – 1.500.000đ (BH 3–6 tháng)
+- Thay card Wi-Fi / Bluetooth / cảm biến điều khiển: 350.000đ – 750.000đ (BH 6 tháng)
+- Thay màn hình (panel) mới 32–85 inch đúng mã model: Báo giá theo tem model sau lưng máy (BH 6–12 tháng)
+
+## Bảng mã nháy đèn đỏ tivi Sony Bravia
+- 2 nhịp: Lỗi bo nguồn chính (Power Supply) — sửa tại nhà 60–90 phút.
+- 3 nhịp: Lỗi bo chính (Mainboard) hoặc đường DC âm thanh — sửa tại nhà 60–90 phút.
+- 4 nhịp: Lỗi mạch điều khiển đèn nền (LD Board) hoặc bo T-con — kiểm tra tại nhà.
+- 5 nhịp: Lỗi bo T-con, cáp LVDS hoặc tấm nền màn hình — đo áp tận nhà trước khi báo giá.
+- 6 nhịp: Cháy thanh LED nền (Backlight) hoặc quá dòng mạch LED — phổ biến nhất, thay tại nhà 60–90 phút.
+- 8 nhịp: Lỗi phần mềm hệ điều hành / chip nhớ eMMC trên bo chính — xử lý tại nhà 60 phút.
