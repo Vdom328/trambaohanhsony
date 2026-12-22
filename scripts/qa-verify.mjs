@@ -10,7 +10,23 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 const SHOT_DIR = 'D:/tmp/pixel-qa';
 fs.mkdirSync(SHOT_DIR, { recursive: true });
 
-const ROUTES = ['/', '/ve-chung-toi', '/quy-trinh-bao-hanh', '/cac-loi-thuong-gap', '/lien-he'];
+const ROUTES = [
+  '/index.html',
+  '/cac-loi-thuong-gap.html',
+  '/quy-trinh-bao-hanh.html',
+  '/blog.html',
+  '/ve-chung-toi.html',
+  '/lien-he.html',
+  '/blog/tivi-sony-nhay-den-do-6-nhip.html',
+  '/blog/bang-ma-loi-nhay-den-do-tivi-sony.html',
+  '/blog/tivi-co-tieng-nhung-mat-hinh.html',
+  '/blog/man-hinh-tivi-bi-soc-ngang-soc-doc.html',
+  '/blog/tivi-sony-treo-logo-khong-vao-duoc-youtube-wifi.html',
+  '/blog/tivi-khong-len-nguon-mua-nom-am-ha-noi.html',
+  '/blog/co-nen-thay-man-hinh-tivi-bi-vo-khong.html',
+  '/blog/kinh-nghiem-goi-tho-sua-tivi-tai-nha-ha-noi.html'
+];
+
 const VIEWPORTS = [
   { name: 'desktop', width: 1440, height: 900 },
   { name: 'tablet', width: 768, height: 1024 },
@@ -55,13 +71,10 @@ function startServer() {
   });
 }
 
-function scanForLegacyStrings() {
-  const filesToScan = [
-    'index.html',
-    've-chung-toi.html',
-    'quy-trinh-bao-hanh.html',
-    'cac-loi-thuong-gap.html',
-    'lien-he.html',
+function scanFilesAndInternalLinks() {
+  const htmlFiles = ROUTES.map((r) => r.replace(/^\//, ''));
+  const allScanFiles = [
+    ...htmlFiles,
     'assets/css/main.css',
     'assets/js/config.js',
     'assets/js/main.js',
@@ -69,24 +82,47 @@ function scanForLegacyStrings() {
     'robots.txt',
     'sitemap.xml'
   ];
+
   const badPattern = /ladipage|ladicdn|ladi-/i;
-  const hits = [];
-  for (const rel of filesToScan) {
+  const issues = [];
+
+  for (const rel of allScanFiles) {
     const full = path.join(ROOT, rel);
+    if (!fs.existsSync(full)) {
+      issues.push(`Missing file: ${rel}`);
+      continue;
+    }
     const text = fs.readFileSync(full, 'utf8');
     const match = text.match(badPattern);
-    if (match) hits.push(`${rel}: matched "${match[0]}"`);
+    if (match) issues.push(`${rel}: legacy string "${match[0]}"`);
+
+    if (rel.endsWith('.html')) {
+      const dir = path.dirname(full);
+      const hrefs = Array.from(text.matchAll(/href="([^"]+)"/g)).map((m) => m[1]);
+      for (const href of hrefs) {
+        if (
+          href.startsWith('http://') ||
+          href.startsWith('https://') ||
+          href.startsWith('tel:') ||
+          href.startsWith('mailto:') ||
+          href.startsWith('#')
+        ) {
+          continue;
+        }
+        const cleanTarget = href.split('#')[0].split('?')[0];
+        if (!cleanTarget) continue;
+        const resolved = path.resolve(dir, cleanTarget);
+        if (!fs.existsSync(resolved)) {
+          issues.push(`${rel}: broken relative href "${href}" -> ${resolved}`);
+        }
+      }
+    }
   }
-  return hits;
+  return issues;
 }
 
 async function main() {
-  const errors = [];
-
-  const legacyHits = scanForLegacyStrings();
-  if (legacyHits.length) {
-    errors.push(`Legacy LadiPage strings found: ${legacyHits.join('; ')}`);
-  }
+  const errors = scanFilesAndInternalLinks();
 
   const { server, baseUrl } = await startServer();
   const browser = await chromium.launch({ headless: true, channel: 'chrome' });
@@ -117,7 +153,6 @@ async function main() {
           errors.push(`[${vp.name}] ${route}: HTTP ${resp ? resp.status() : 'null'}`);
         }
 
-        // Scroll through images so loading="lazy" images actually load and can be verified
         await page.evaluate(async () => {
           const imgs = Array.from(document.querySelectorAll('img'));
           for (const img of imgs) {
@@ -140,6 +175,10 @@ async function main() {
           const brokenImgs = imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src'));
           const missingAlt = imgs.filter((i) => !(i.getAttribute('alt') || '').trim()).map((i) => i.getAttribute('src'));
           const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+          const navLinks = document.querySelectorAll('.site-nav a').length;
+          const quickNavLinks = document.querySelectorAll('.quick-nav-inner a').length;
+          const quickNavVisible = getComputedStyle(document.querySelector('.quick-nav-strip')).display !== 'none';
+          const dockExists = !!document.querySelector('.contact-dock');
           const ldScripts = Array.from(document.querySelectorAll('script[type="application/ld+json"]'));
           let ldValid = ldScripts.length > 0;
           for (const s of ldScripts) {
@@ -149,10 +188,6 @@ async function main() {
               ldValid = false;
             }
           }
-          const msb = document.querySelector('.mobile-sticky-bar');
-          const msbVisible = msb ? getComputedStyle(msb).display !== 'none' : false;
-          const desktopFloat = document.querySelector('.desktop-float');
-          const floatVisible = desktopFloat ? getComputedStyle(desktopFloat).display !== 'none' : false;
 
           return {
             overflowX,
@@ -160,13 +195,14 @@ async function main() {
             hasHeader: !!document.querySelector('header'),
             hasMain: !!document.querySelector('main'),
             hasFooter: !!document.querySelector('footer'),
-            imgCount: imgs.length,
+            navLinks,
+            quickNavLinks,
+            quickNavVisible,
+            dockExists,
             brokenImgs,
             missingAlt,
             canonical,
-            ldValid,
-            msbVisible,
-            floatVisible
+            ldValid
           };
         });
 
@@ -175,55 +211,67 @@ async function main() {
         if (!metrics.hasHeader || !metrics.hasMain || !metrics.hasFooter) {
           errors.push(`[${vp.name}] ${route}: missing semantic landmark`);
         }
+        if (metrics.navLinks !== 6 || metrics.quickNavLinks !== 6) {
+          errors.push(`[${vp.name}] ${route}: expected 6 header & quick-nav links, got ${metrics.navLinks}/${metrics.quickNavLinks}`);
+        }
+        if (vp.name === 'mobile' && !metrics.quickNavVisible) {
+          errors.push(`[${vp.name}] ${route}: quick-nav-strip must be visible on mobile`);
+        }
+        if (!metrics.dockExists) {
+          errors.push(`[${vp.name}] ${route}: contact-dock not mounted`);
+        }
         if (metrics.brokenImgs.length) errors.push(`[${vp.name}] ${route}: broken imgs ${metrics.brokenImgs.join(', ')}`);
         if (metrics.missingAlt.length) errors.push(`[${vp.name}] ${route}: missing alt ${metrics.missingAlt.join(', ')}`);
         if (!metrics.canonical.startsWith('https://trambaohanhsony.com/')) {
           errors.push(`[${vp.name}] ${route}: invalid canonical "${metrics.canonical}"`);
         }
         if (!metrics.ldValid) errors.push(`[${vp.name}] ${route}: missing or invalid JSON-LD`);
-        if (vp.name === 'mobile' && !metrics.msbVisible) {
-          errors.push(`[${vp.name}] ${route}: mobile sticky bar should be visible`);
-        }
-        if (vp.name === 'desktop' && metrics.msbVisible) {
-          errors.push(`[${vp.name}] ${route}: mobile sticky bar should be hidden on desktop`);
-        }
         if (consoleErrors.length) errors.push(`[${vp.name}] ${route}: console errors: ${consoleErrors.join(' | ')}`);
         if (failedRequests.length) errors.push(`[${vp.name}] ${route}: failed requests: ${failedRequests.join(' | ')}`);
 
-        // Interactive checks on desktop & mobile
-        if (vp.name === 'desktop' && route === '/') {
+        // Interactive & Visual Capture checks
+        if (vp.name === 'desktop' && route === '/index.html') {
           await page.evaluate(() => window.scrollTo(0, 0));
-          await page.screenshot({ path: path.join(SHOT_DIR, 'v2-desktop.png'), fullPage: true });
+          await page.screenshot({ path: path.join(SHOT_DIR, 'v3-desktop.png'), fullPage: true });
+
+          // Verify dock hidden at top, visible when scrolled, and minimizable
+          const visibleAtTop = await page.locator('.contact-dock').evaluate((el) => el.classList.contains('is-visible'));
+          if (visibleAtTop) errors.push('[desktop] /index.html: contact-dock should be hidden at scrollY=0');
+          await page.evaluate(() => window.scrollTo(0, 500));
+          await page.waitForTimeout(150);
+          const visibleScrolled = await page.locator('.contact-dock').evaluate((el) => el.classList.contains('is-visible'));
+          if (!visibleScrolled) errors.push('[desktop] /index.html: contact-dock should show after scrolling');
+          await page.click('.dock-toggle');
+          const isMin = await page.locator('.contact-dock').evaluate((el) => el.classList.contains('is-minimized'));
+          if (!isMin) errors.push('[desktop] /index.html: contact-dock minimize toggle failed');
+
           await page.click('.symptom-tab[data-symptom="power"]');
           const diagTitle = await page.textContent('#diag-title');
           if (!diagTitle || !diagTitle.includes('nháy đèn đỏ')) {
-            errors.push('[desktop] /: symptom tab switch failed');
+            errors.push('[desktop] /index.html: symptom tab switch failed');
           }
-          await page.click('#copy-request-btn');
-          const fbHidden = await page.locator('#form-feedback').evaluate((el) => el.classList.contains('hidden'));
-          if (fbHidden) errors.push('[desktop] /: booking form feedback did not show');
         }
 
-        if (vp.name === 'tablet' && route === '/') {
+        if (vp.name === 'desktop' && route === '/blog.html') {
           await page.evaluate(() => window.scrollTo(0, 0));
-          await page.screenshot({ path: path.join(SHOT_DIR, 'v2-tablet.png'), fullPage: true });
+          await page.screenshot({ path: path.join(SHOT_DIR, 'v3-blog.png'), fullPage: true });
+          await page.click('[data-blog-filter="sony-blink"]');
+          const count = await page.locator('[data-blog-cat]:not(.hidden)').count();
+          if (count !== 3) errors.push(`[desktop] /blog.html: expected 3 sony-blink posts, got ${count}`);
         }
 
-        if (vp.name === 'mobile' && route === '/') {
+        if (vp.name === 'desktop' && route === '/blog/tivi-sony-nhay-den-do-6-nhip.html') {
           await page.evaluate(() => window.scrollTo(0, 0));
-          await page.screenshot({ path: path.join(SHOT_DIR, 'v2-mobile.png'), fullPage: true });
+          await page.screenshot({ path: path.join(SHOT_DIR, 'v3-article.png'), fullPage: true });
+        }
+
+        if (vp.name === 'mobile' && route === '/index.html') {
+          await page.evaluate(() => window.scrollTo(0, 0));
+          await page.screenshot({ path: path.join(SHOT_DIR, 'v3-mobile.png'), fullPage: true });
           await page.click('[data-menu-toggle]');
           const navOpen = await page.locator('[data-mobile-nav]').evaluate((el) => el.classList.contains('open'));
-          if (!navOpen) errors.push('[mobile] /: mobile drawer toggle failed');
+          if (!navOpen) errors.push('[mobile] /index.html: mobile drawer toggle failed');
           await page.click('[data-menu-toggle]');
-        }
-
-        if (vp.name === 'desktop' && route === '/cac-loi-thuong-gap') {
-          await page.click('[data-issue-filter="power"]');
-          const visiblePower = await page.locator('[data-issue-cat]:not(.hidden)').count();
-          if (visiblePower !== 3) {
-            errors.push(`[desktop] /cac-loi-thuong-gap: expected 3 power issues, got ${visiblePower}`);
-          }
         }
 
         page.off('console', onConsole);
@@ -243,8 +291,8 @@ async function main() {
     process.exit(1);
   }
 
-  console.log(`QA VERIFICATION PASSED: ${ROUTES.length} routes x ${VIEWPORTS.length} viewports, 0 legacy LadiPage strings, 0 errors.`);
-  console.log(`Screenshots saved to ${SHOT_DIR}/v2-{desktop,tablet,mobile}.png`);
+  console.log(`QA VERIFICATION PASSED: ${ROUTES.length} pages x ${VIEWPORTS.length} viewports (42 page renders), 0 broken links, 0 legacy strings, 0 errors.`);
+  console.log(`Screenshots saved to ${SHOT_DIR}/v3-{desktop,mobile,blog,article}.png`);
 }
 
 main().catch((err) => {

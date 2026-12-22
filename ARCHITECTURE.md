@@ -1,6 +1,6 @@
 # ARCHITECTURE.md — Kiến Trúc & Sơ Đồ Hệ Thống
 
-Tài liệu mô tả cấu trúc thư mục, quan hệ phụ thuộc giữa các file, luồng chuyển đổi đặt lịch + tracking Ads và quy ước UI/CSS/JS của dự án `trambaohanhsony.com`.
+Tài liệu mô tả cấu trúc 14 trang (6 trang chính + 8 chuyên đề Blog kỹ thuật), hệ thống UI/UX đồng nhất, thanh liên hệ thu gọn thông minh và luồng SEO/AEO/GEO + Ads Tracking của `trambaohanhsony.com`.
 
 ---
 
@@ -8,137 +8,83 @@ Tài liệu mô tả cấu trúc thư mục, quan hệ phụ thuộc giữa các
 
 ```text
 trambaohanhsony/
-├── index.html                  # Trang chủ (Hero, AEO Summary, Chẩn đoán, Mã nháy Sony, Bảng giá, Form, FAQ)
+├── index.html                  # Trang chủ (Hero, Bàn chẩn đoán, Ảnh linh kiện thật, Mã nháy Sony, Bảng giá, Blog nổi bật, Form, FAQ)
+├── cac-loi-thuong-gap.html     # Bộ lọc 8 lỗi thường gặp + liên kết chéo sang từng bài Blog chuyên sâu
+├── quy-trinh-bao-hanh.html     # Quy trình 6 bước & bảng thời hạn / điều kiện bảo hành 3–12 tháng
+├── blog.html                   # Chuyên mục Blog kỹ thuật (lọc theo 3 cụm chủ đề SEO/AEO/GEO)
 ├── ve-chung-toi.html           # Giới thiệu Công ty Minh Nhật & 4 nguyên tắc làm nghề
-├── quy-trinh-bao-hanh.html     # Quy trình 6 bước & bảng thời hạn / điều kiện bảo hành
-├── cac-loi-thuong-gap.html     # Bộ lọc 8 lỗi thường gặp + bảng mã nháy đèn đỏ Sony
-├── lien-he.html                # Thông tin liên hệ, 12 quận Hà Nội & form đặt lịch
-├── llms.txt                    # Tóm tắt dữ liệu có cấu trúc cho AI Answer Engines (GEO)
-├── robots.txt                  # Cấu hình cho Googlebot, Bingbot & AI crawlers
-├── sitemap.xml                 # Sơ đồ URL sạch (clean URL) cho Search Engines
-├── CNAME                       # Custom domain GitHub Pages (trambaohanhsony.com)
-├── AGENTS.md                   # Quy chuẩn bắt buộc dành cho AI Agents & MCP
-├── ARCHITECTURE.md             # Tài liệu kiến trúc & sơ đồ hệ thống (file này)
-├── README.md                   # Hướng dẫn tổng quan, chạy local & deploy
+├── lien-he.html                # Kênh liên hệ chính thức, 12 quận Hà Nội & phiếu đặt lịch
+├── blog/                       # 8 bài viết kỹ thuật chuyên sâu (sinh đồng bộ từ scripts/build-blog.mjs)
+│   ├── tivi-sony-nhay-den-do-6-nhip.html
+│   ├── bang-ma-loi-nhay-den-do-tivi-sony.html
+│   ├── tivi-co-tieng-nhung-mat-hinh.html
+│   ├── man-hinh-tivi-bi-soc-ngang-soc-doc.html
+│   ├── tivi-sony-treo-logo-khong-vao-duoc-youtube-wifi.html
+│   ├── tivi-khong-len-nguon-mua-nom-am-ha-noi.html
+│   ├── co-nen-thay-man-hinh-tivi-bi-vo-khong.html
+│   └── kinh-nghiem-goi-tho-sua-tivi-tai-nha-ha-noi.html
 ├── assets/
-│   ├── css/
-│   │   └── main.css            # Hệ thống CSS Grid/Flexbox responsive duy nhất
-│   ├── js/
-│   │   ├── config.js           # Single source of truth: Contact, Fanpage, Pixel/GA4/GTM, Webhook
-│   │   └── main.js             # Tracking loader, hydrate liên hệ, tabs, filter, booking form
-│   └── images/
-│       ├── hero-technician.webp # 1280x720 WebP (~41 KB) — Ảnh Hero (LCP)
-│       ├── repair-board.webp    # 840x840 WebP (~69 KB) — Ảnh đo mạch
-│       ├── living-room-4k.webp  # 900x900 WebP (~66 KB) — Ảnh phòng khách
-│       ├── avatar-logo.webp     # 256x256 WebP (~3 KB) — Logo & Favicon
-│       ├── logo.svg             # 735 B — Vector wordmark
-│       └── og-cover.jpg         # 1200x630 JPG (~75 KB) — Ảnh Open Graph cho FB/Zalo
-├── docs/
-│   ├── SEO-AEO-GEO-GUIDE.md    # Hướng dẫn tối ưu tìm kiếm & AI trích dẫn
-│   └── ADS-TRACKING-GUIDE.md   # Hướng dẫn gắn Meta Pixel, GA4, GTM & Webhook
+│   ├── css/main.css            # Hệ thống thiết kế Obsidian Slate + Mineral Paper + Precision Cobalt
+│   ├── js/config.js            # Cấu hình tập trung duy nhất (Hotline, Zalo, Fanpage, Pixel/GA4/GTM, Webhook)
+│   ├── js/main.js              # Tracking, Hydrate liên hệ, Contact Dock thông minh, Chẩn đoán, Filter, Form
+│   └── images/                 # 100% ảnh chụp máy ảnh thực tế nén WebP + vector logo.svg + og-cover.jpg
+├── llms.txt                    # Hồ sơ dữ liệu GEO cho AI Search (gồm cả 6 trang + 8 bài Blog)
+├── robots.txt                  # Mở quyền index cho Googlebot, Bingbot, OAI-SearchBot, PerplexityBot, ClaudeBot
+├── sitemap.xml                 # 14 clean URL đồng bộ với canonical
+├── docs/                       # Hướng dẫn SEO/AEO/GEO & gắn Ads Tracking
 └── scripts/
-    └── qa-verify.mjs           # Script Playwright kiểm thử tự động 5 trang × 3 viewport
+    ├── build-blog.mjs          # Trình sinh 8 trang blog/*.html đồng bộ tuyệt đối menu & JSON-LD
+    └── qa-verify.mjs           # Kiểm thử Playwright tự động 14 trang × 3 viewport + quét toàn bộ link nội bộ
 ```
 
 ---
 
-## 2. Sơ đồ kiến trúc trang & tài nguyên
+## 2. Sơ đồ liên kết điều hướng & cụm nội dung (Hub & Spoke)
 
 ```mermaid
 flowchart TD
-  subgraph Pages["5 Trang HTML5 Chuẩn SEO/AEO/GEO"]
-    P1["index.html (/)"]
-    P2["ve-chung-toi.html (/ve-chung-toi)"]
-    P3["quy-trinh-bao-hanh.html (/quy-trinh-bao-hanh)"]
-    P4["cac-loi-thuong-gap.html (/cac-loi-thuong-gap)"]
-    P5["lien-he.html (/lien-he)"]
+  Nav["Header Menu 6 mục + Quick-Nav Strip Mobile"]
+  Home["index.html (Trang chủ)"]
+  Issues["cac-loi-thuong-gap.html (8 nhóm bệnh)"]
+  Process["quy-trinh-bao-hanh.html (Quy trình & BH)"]
+  BlogHub["blog.html (Hub 8 bài chuyên sâu)"]
+  About["ve-chung-toi.html (Về Minh Nhật)"]
+  Contact["lien-he.html (Đặt lịch 12 quận)"]
+
+  subgraph Cluster1["Cụm Mã lỗi & Nguồn Sony"]
+    B1["tivi-sony-nhay-den-do-6-nhip.html"]
+    B2["bang-ma-loi-nhay-den-do-tivi-sony.html"]
+    B5["tivi-sony-treo-logo-khong-vao-duoc-youtube-wifi.html"]
   end
 
-  subgraph CoreAssets["Tài Nguyên Dùng Chung (assets/)"]
-    CSS["assets/css/main.css"]
-    CFG["assets/js/config.js"]
-    JS["assets/js/main.js"]
-    IMG["assets/images/*.webp + og-cover.jpg"]
+  subgraph Cluster2["Cụm Màn hình & LED nền"]
+    B3["tivi-co-tieng-nhung-mat-hinh.html"]
+    B4["man-hinh-tivi-bi-soc-ngang-soc-doc.html"]
+    B7["co-nen-thay-man-hinh-tivi-bi-vo-khong.html"]
   end
 
-  subgraph Discovery["Crawl & AI Discovery"]
-    ROB["robots.txt"]
-    MAP["sitemap.xml"]
-    LLM["llms.txt"]
+  subgraph Cluster3["Cụm Kinh nghiệm & Mùa nồm Hà Nội"]
+    B6["tivi-khong-len-nguon-mua-nom-am-ha-noi.html"]
+    B8["kinh-nghiem-goi-tho-sua-tivi-tai-nha-ha-noi.html"]
   end
 
-  subgraph Hosting["Triển Khai Song Song"]
-    GH["GitHub Pages (trambaohanhsony.com)"]
-    CF["Cloudflare DNS & Cloudflare Pages (.pages.dev)"]
-  end
-
-  Pages --> CSS
-  Pages --> CFG
-  CFG --> JS
-  Pages --> JS
-  Pages --> IMG
-  Discovery --> Pages
-  Pages --> GH
-  Pages --> CF
-  CoreAssets --> GH
-  CoreAssets --> CF
+  Nav --> Home & Issues & Process & BlogHub & About & Contact
+  BlogHub --> Cluster1 & Cluster2 & Cluster3
+  Issues --> Cluster1 & Cluster2
+  Cluster1 & Cluster2 & Cluster3 --> Contact
 ```
 
 ---
 
-## 3. Sơ đồ luồng chuyển đổi & Ads Tracking
+## 3. Sơ đồ hành vi thanh liên hệ thông minh (`.contact-dock`)
 
 ```mermaid
-sequenceDiagram
-  actor User as Khách hàng Hà Nội
-  participant Page as Trang HTML + main.js
-  participant Config as assets/js/config.js
-  participant Track as Meta Pixel / GA4 / GTM
-  participant Hook as Webhook (tùy chọn)
-  participant Msg as Messenger / Hotline / Zalo
-
-  User->>Page: Truy cập từ Facebook Ads / Google / AI Search
-  Page->>Config: Đọc window.SITE_CONFIG
-  Page->>Track: Nạp Pixel/GA4/GTM nếu có ID và gửi PageView
-  Page->>Page: Hydrate nút Hotline, Zalo, Messenger, Mobile Sticky Bar
-
-  alt Bấm nút Gọi / Zalo / Messenger
-    User->>Page: Click CTA (data-hotline-link / data-messenger-link / data-zalo-link)
-    Page->>Track: Gửi event click_call / click_messenger / click_zalo + Meta Contact
-    Page->>Msg: Mở kênh liên hệ tương ứng
-  else Gửi Form đặt lịch (#booking-form)
-    User->>Page: Nhập thông tin và bấm Gửi lịch hẹn
-    Page->>Track: Gửi event submit_booking_form + Meta Lead
-    opt Có cấu hình formWebhookUrl
-      Page->>Hook: POST JSON dữ liệu đặt lịch
-    end
-    Page->>Page: Sao chép mẫu tin vào clipboard & hiện #form-feedback
-    Page->>Msg: Mở Messenger Fanpage để khách dán gửi nhanh
-  end
+stateDiagram-v2
+  [*] --> HiddenAtTop: Tải trang (scrollY <= 320px)
+  HiddenAtTop --> VisibleCapsule: Cuộn qua Hero (scrollY > 320px)
+  VisibleCapsule --> HiddenAtTop: Cuộn về đầu trang
+  VisibleCapsule --> AutoSuppressed: Gặp #booking-form hoặc .site-footer
+  AutoSuppressed --> VisibleCapsule: Cuộn rời vùng Form / Footer
+  VisibleCapsule --> MinimizedIcon: Người dùng bấm nút thu gọn (×)
+  MinimizedIcon --> VisibleCapsule: Người dùng bấm mở lại
 ```
-
----
-
-## 4. Hợp đồng `data-*` & ID tương tác (HTML ↔ `main.js`)
-
-| Selector / Thuộc tính | Vai trò trong `assets/js/main.js` | Trang áp dụng |
-| --- | --- | --- |
-| `[data-messenger-link]` | Gắn `cfg.messengerUrl` & bắn event `click_messenger` / `Contact` | Cả 5 trang |
-| `[data-fanpage-link]` | Gắn `cfg.fanpageUrl` | Cả 5 trang |
-| `[data-hotline-link]`, `[data-hotline-text]`, `[data-hotline-row]` | Tự bỏ `.hidden`, gắn `tel:` & bắn `click_call` khi `hotlineTel` có giá trị | Cả 5 trang |
-| `[data-msb-primary]` | Trên mobile bar tự chuyển thành nút `Gọi <hotline>` nếu đã khai báo Hotline | Cả 5 trang |
-| `[data-zalo-link]` | Tự bỏ `.hidden`, gắn `cfg.zaloUrl` & bắn `click_zalo` | Cả 5 trang |
-| `[data-menu-toggle]`, `[data-mobile-nav]` | Đóng mở drawer điều hướng di động (`<= 980px`) | Cả 5 trang |
-| `.symptom-tab[data-symptom]` + `#diag-*` | Chuyển đổi nội dung chẩn đoán 5 nhóm lỗi | `index.html` |
-| `[data-issue-filter]` + `[data-issue-cat]` | Lọc danh mục 8 lỗi theo nhóm | `cac-loi-thuong-gap.html` |
-| `#booking-form`, `#copy-request-btn`, `#form-feedback` | Thu thập form, gửi webhook (nếu có), copy & mở Messenger | `index.html`, `lien-he.html` |
-
----
-
-## 5. Design Tokens & Breakpoints (`assets/css/main.css`)
-
-- **Bảng màu:** `--ink: #0f2238`, `--ink-muted: #46596e`, `--brand-blue: #0b63b8`, `--action: #d95b00`, `--success: #0d7a43`, `--surface: #ffffff`, `--surface-alt: #f4f7fb`, `--surface-tint: #eaf2fb`, `--border: #d8e2ee`.
-- **Breakpoints:**
-  - Desktop: `> 980px` (nav ngang đầy đủ, `.desktop-float` hiển thị, `.mobile-sticky-bar` ẩn).
-  - Tablet: `768px – 980px` (drawer menu, lưới 2 cột chuyển gọn 1 cột cho hero/diagnosis).
-  - Mobile: `<= 767px` (`.desktop-float` ẩn, `.mobile-sticky-bar` cố định đáy màn hình, footer tự tăng `padding-bottom: 84px` để không bị che nội dung).

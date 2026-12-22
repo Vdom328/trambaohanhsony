@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 8 242 48" width="242" height="48" role="img" aria-label="Sửa Tivi Minh Nhật">
-  <rect x="3" y="10" width="44" height="31" rx="4.5" fill="none" stroke="#ffffff" stroke-width="3.6"/>
-  <path d="M16 49h18M25 41v8" stroke="#00b4d8" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M27 17l-7 10h6l-2 9 8-11h-6z" fill="#ff7a00"/>
-  <text x="58" y="34" fill="#ffffff" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="1.2">MINH NHẬT</text>
-  <text x="59" y="50" fill="#cbd5e1" font-family="'Open Sans', 'Segoe UI', Arial, sans-serif" font-weight="600" font-size="11" letter-spacing="2.4">SỬA TIVI HÀ NỘI</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0D1726"/>
+  <rect x="6" y="9" width="28" height="18" rx="3" stroke="#FFFFFF" stroke-width="2.2"/>
+  <path d="M12 19.5h4l2.2-4.5 3.6 8 2.2-3.5h4" stroke="#3B82F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 31h10M20 27v4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="30.5" cy="12.5" r="1.6" fill="#EF4444"/>
 </svg>

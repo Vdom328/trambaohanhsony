@@ -1,15 +1,16 @@
 /**
  * Cau hinh tap trung duy nhat cho website Sua Tivi Tai Nha Minh Nhat.
- * Cap nhat tai day de tu dong dong bo Hotline, Zalo, Dia chi, Pixel/GA4 va Webhook tren toan bo 5 trang.
+ * Cap nhat tai day de tu dong dong bo Hotline, Zalo, Dia chi, Pixel/GA4 va Webhook tren toan bo cac trang & Blog.
  */
 window.SITE_CONFIG = {
   brandName: "Sửa Tivi Tại Nhà Minh Nhật",
+  shortBrand: "Minh Nhật Kỹ Thuật Tivi",
   companyName: "Công ty Minh Nhật",
   siteUrl: "https://trambaohanhsony.com",
   city: "Hà Nội",
   hours: "07:30 – 21:30 (Thứ 2 – Chủ nhật)",
 
-  // Thong tin lien he thuc te (bo trong neu chua gan; dien vao la nut Goi/Zalo tu dong hien thi)
+  // Thong tin lien he thuc te (bo trong neu chua gan; khi dien so that, nut Goi & Zalo tu dong kich hoat tel: / zalo.me)
   hotlineDisplay: "", // Vi du: "0912.345.678"
   hotlineTel: "",     // Vi du: "0912345678"
   zaloUrl: "",        // Vi du: "https://zalo.me/0912345678"
